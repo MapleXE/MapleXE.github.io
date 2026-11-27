@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feng Xue | PhD Student @ USC</title>
+  <meta name="description" content="Feng Xue — PhD student in Computer Engineering at the University of Southern California, working on robot-terrain interaction, 3D vision and spatial foundation models.">
+  <meta name="author" content="Feng Xue">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --line: #e6e2da;
+      --accent: #990000;      /* USC cardinal */
+      --accent-soft: #f6e9e6;
+      --venue: #8a5a00;
+      --venue-soft: #fbf1dc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15171a;
+        --card: #1c1f23;
+        --text: #e6e6e3;
+        --muted: #9aa0a6;
+        --line: #2c3036;
+        --accent: #f07167;
+        --accent-soft: #2e1f1e;
+        --venue: #f2c46d;
+        --venue-soft: #2d2617;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---------- top nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    nav .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 18px; color: var(--text); }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+    nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ---------- layout ---------- */
+    .wrap {
+      max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 56px;
+    }
+    aside { position: sticky; top: 84px; align-self: start; }
+    aside h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 30px; line-height: 1.2; margin: 0 0 6px;
+    }
+    aside .role { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+    aside .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14.5px; }
+    aside .links li { display: flex; align-items: center; gap: 10px; }
+    aside .links svg { width: 17px; height: 17px; fill: var(--muted); flex: none; }
+
+    main section { margin-bottom: 52px; scroll-margin-top: 84px; }
+    main h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 24px; margin: 0 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    }
+
+    /* ---------- publications ---------- */
+    .pub-note { color: var(--muted); font-size: 13.5px; margin: -8px 0 18px; }
+    .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .pub {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px; display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start;
+    }
+    .thumb {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--line) 55%, transparent) 10px 11px),
+        var(--bg);
+      border: 1px solid var(--line);
+    }
+    a.thumb { display: block; transition: box-shadow .15s; }
+    a.thumb:hover { box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+    .venue {
+      display: inline-block; margin-bottom: 4px;
+      background: var(--venue-soft); color: var(--venue);
+      font-weight: 600; font-size: 12px; line-height: 1.3;
+      padding: 2px 8px; border-radius: 5px;
+    }
+    .pub .title { font-weight: 600; margin: 0 0 3px; line-height: 1.45; }
+    .pub .authors { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+    .pub .authors b { color: var(--text); font-weight: 600; }
+    .pub .meta { font-size: 13.5px; margin: 0; }
+    .pub .meta a { margin-right: 12px; }
+
+    /* ---------- timeline entries ---------- */
+    .entry { margin-bottom: 22px; }
+    .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .entry-head h3 { font-size: 16px; margin: 0; font-weight: 600; }
+    .date { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+    .entry .sub { color: var(--muted); margin: 2px 0 8px; font-size: 14.5px; }
+    .project { margin: 10px 0 0 0; padding-left: 14px; border-left: 2px solid var(--line); }
+    .project .entry-head h4 { font-size: 15px; margin: 0; font-weight: 500; }
+    .project ul { margin: 4px 0 12px; padding-left: 18px; font-size: 14.5px; }
+    .project li { margin-bottom: 2px; }
+
+    .simple-list { padding-left: 18px; margin: 0; }
+    .simple-list li { margin-bottom: 6px; }
+    .simple-list .date { margin-left: 6px; }
+
+    footer {
+      max-width: 1080px; margin: 0 auto; padding: 24px;
+      border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; }
+      aside { position: static; text-align: center; }
+        aside .links { justify-items: center; }
+      nav ul { gap: 14px; }
+      nav .brand { display: none; }
+    }
+    @media (max-width: 560px) {
+      nav .inner { padding: 10px 16px; justify-content: center; }
+      nav ul { gap: 12px; flex-wrap: nowrap; }
+      nav ul a { font-size: 13px; }
+      .pub { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">Feng Xue</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside>
+    <h1>Feng Xue</h1>
+    <p class="role">Ph.D. Student, Computer Engineering<br>University of Southern California</p>
+
+    <ul class="links">
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 1 8l11 5.5 9-4.5V16h2V8L12 2.5zM5 12.2V16c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.8l-7 3.5-7-3.5z"/></svg>
+        <span>Ming Hsieh Dept. of ECE, USC</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>Los Angeles, CA</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:fengxe@umich.edu">fengxe@umich.edu</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        <a href="https://github.com/MapleXE">github.com/MapleXE</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.9 4A9 9 0 0 1 12 10a9 9 0 0 1 7.1 3.5l4.9-4L12 0z"/></svg>
+        <a href="https://scholar.google.com/citations?user=GDsMqekAAAAJ&amp;hl=en">Google Scholar</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <a href="https://www.linkedin.com/in/feng-xue-xe/">LinkedIn</a>
+      </li>
+      <!-- To add a CV: put cv.pdf in this folder and add <li><a href="cv.pdf">CV (PDF)</a></li> -->
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a Ph.D. student in Computer Engineering at the
+        <a href="https://viterbi.usc.edu/">University of Southern California</a>,
+        Ming Hsieh Department of Electrical and Computer Engineering, where I work in
+        RoboLand with Prof. Feifei Qian. Previously, I received my M.S. in Robotics from the
+        University of Michigan, Ann Arbor (GPA 4.0/4.0), where I worked in the Hybrid Dynamic Robotics Lab
+        with Prof. Xiaonan (Sean) Huang, and my B.Eng. in Robotics from the Southern University of
+        Science and Technology (SUSTech), where I worked with Prof. Zhenzhong Jia.
+      </p>
+      <p>
+        My research sits at the intersection of <strong>robot&ndash;terrain interaction</strong> and
+        <strong>3D perception</strong>. I am interested in how robots can sense and reason about the physical
+        world&mdash;from estimating the mechanics of granular terrain through locomotion, to building
+        photorealistic multi-agent 3D maps, to probing the geometric ambiguity of spatial foundation models.
+      </p>
+      <div class="interests">
+        <span class="tag">Robot&ndash;Terrain Interaction</span>
+        <span class="tag">Legged &amp; Wheeled Locomotion</span>
+        <span class="tag">3D Vision &amp; SLAM</span>
+        <span class="tag">Robotic Perception</span>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <p class="pub-note">* denotes equal contribution. Full list on <a href="https://scholar.google.com/citations?user=GDsMqekAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+
+      <ul class="pubs" id="pub-list">
+
+        <li class="pub">
+          <a class="thumb" href="images/irft.jpg" target="_blank" rel="noopener" title="View full figure"><img src="images/irft.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
+          <div>
+            <span class="venue">IROS 2026</span>
+            <p class="title">Inverse Resistive Force Theory (I-RFT): Learning Granular Properties through Robot&ndash;Terrain Physical Interactions</p>
+            <p class="authors">Shipeng Liu*, <b>Feng Xue*</b>, Yifeng Zhang, Tarunika Ponnusamy, Feifei Qian</p>
+            <p class="meta">IEEE/RSJ International Conference on Intelligent Robots and Systems &middot;
+              <a href="https://arxiv.org/abs/2603.07796">arXiv</a></p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="images/one-scene-two-depths.jpg" target="_blank" rel="noopener" title="View full figure"><img src="images/one-scene-two-depths.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
+          <div>
+            <span class="venue">ECCV 2026</span>
+            <p class="title">One Scene, Two Depths: Probing Geometric Ambiguity in Monocular Foundation Models</p>
+            <p class="authors">Xiaohao Xu*, <b>Feng Xue*</b>, Xiang Li, Haowei Li, Shusheng Yang, Tianyi Zhang, Matthew Johnson-Roberson, Xiaonan Huang</p>
+            <p class="meta">European Conference on Computer Vision &middot;
+              <a href="https://arxiv.org/abs/2606.29600">arXiv</a></p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="images/mac-ego3d.jpg" target="_blank" rel="noopener" title="View full figure"><img src="images/mac-ego3d.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
+          <div>
+            <span class="venue">CVPR 2025</span>
+            <p class="title">MAC-Ego3D: Multi-Agent Gaussian Consensus for Real-Time Collaborative Ego-Motion and Photorealistic 3D Reconstruction</p>
+            <p class="authors">Xiaohao Xu*, <b>Feng Xue*</b>, Shibo Zhao, Yike Pan, Sebastian Scherer, Xiaonan Huang</p>
+            <p class="meta">IEEE/CVF Conference on Computer Vision and Pattern Recognition &middot;
+              <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Xu_MAC-Ego3D_Multi-Agent_Gaussian_Consensus_for_Real-Time_Collaborative_Ego-Motion_and_Photorealistic_CVPR_2025_paper.html">Paper</a>
+              <a href="https://arxiv.org/abs/2412.09723">arXiv</a>
+              <a href="https://github.com/Xiaohao-Xu/MAC-Ego3D">Code</a></p>
+          </div>
+        </li>
+
+
+        <li class="pub">
+          <a class="thumb" href="images/ral23-aside-wheel.jpg" target="_blank" rel="noopener" title="View full figure"><img src="images/ral23-aside-wheel.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
+          <div>
+            <span class="venue">RA-L 2023</span>
+            <p class="title">Wheel-Terrain Contact Geometry Estimation and Interaction Analysis using Aside-Wheel Camera over Deformable Terrains</p>
+            <p class="authors"><b>Feng Xue*</b>, Chen Yao*, Ye Yuan, Yangtao Ge, Wujie Shi, Zheng Zhu, Liang Ding, Zhenzhong Jia</p>
+            <p class="meta">IEEE Robotics and Automation Letters &middot;
+              <a href="https://doi.org/10.1109/LRA.2023.3320614">DOI</a></p>
+          </div>
+        </li>
+
+        <li class="pub">
+          <a class="thumb" href="images/ral23-wheel-vision.jpg" target="_blank" rel="noopener" title="View full figure"><img src="images/ral23-wheel-vision.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
+          <div>
+            <span class="venue">RA-L 2023</span>
+            <p class="title">Wheel Vision: Wheel-Terrain Interaction Measurement and Analysis using a Sensorized Transparent Wheel on Deformable Terrains</p>
+            <p class="authors">Chen Yao*, <b>Feng Xue*</b>, Zhengyin Wang, Ye Yuan, Zheng Zhu, Liang Ding, Zhenzhong Jia</p>
+            <p class="meta">IEEE Robotics and Automation Letters &middot;
+              <a href="https://doi.org/10.1109/LRA.2023.3324291">DOI</a></p>
+          </div>
+        </li>
+
+
+
+
+
+
+
+      </ul>
+    </section>
+
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>University of Southern California</h3>
+          <span class="date">Aug 2025 &ndash; Present</span>
+        </div>
+        <p class="sub">Ph.D. in Computer Engineering, Ming Hsieh Department of Electrical and Computer Engineering</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>University of Michigan, Ann Arbor</h3>
+          <span class="date">Aug 2023 &ndash; Dec 2024</span>
+        </div>
+        <p class="sub">M.S. in Robotics, Department of Robotics &middot; GPA 4.0/4.0</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Southern University of Science and Technology</h3>
+          <span class="date">Sep 2019 &ndash; Jul 2023</span>
+        </div>
+        <p class="sub">B.Eng. in Robotics, Department of Mechanical and Energy Engineering &middot; GPA 3.85/4.0 (Rank 6/61)</p>
+      </div>
+    </section>
+
+
+
+
+  </main>
+</div>
+
+<footer>
+  &copy; <span id="year">2026</span> Feng Xue &middot; Last updated November 2026
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
